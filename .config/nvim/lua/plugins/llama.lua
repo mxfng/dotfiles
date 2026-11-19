@@ -13,7 +13,7 @@ local function ensure_server()
   if vim.fn.executable("llama-server") == 0 then
     return
   end
-  local tcp = vim.uv.new_tcp()
+  local tcp = assert(vim.uv.new_tcp())
   tcp:connect("127.0.0.1", port, function(err)
     tcp:close()
     if not err then
